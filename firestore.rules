@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to validate Board
+    function isValidBoard(board) {
+      return board.keys().hasAll(['id', 'title']) &&
+             board.id is string &&
+             board.title is string;
+    }
+
+    // Helper to validate StickyNote
+    function isValidStickyNote(note) {
+      return note.keys().hasAll(['id', 'boardId', 'x', 'y', 'color', 'text', 'zIndex']) &&
+             note.id is string &&
+             note.boardId is string &&
+             note.x is number &&
+             note.y is number &&
+             note.color is string &&
+             note.text is string &&
+             note.zIndex is number;
+    }
+
+    match /boards/{boardId} {
+      allow read: if true;
+      allow create, update: if isValidBoard(request.resource.data);
+      allow delete: if true;
+
+      match /stickyNotes/{noteId} {
+        allow read: if true;
+        allow create, update: if isValidStickyNote(request.resource.data);
+        allow delete: if true;
+      }
+    }
+  }
+}

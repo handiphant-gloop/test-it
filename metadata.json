@@ -1,0 +1,6 @@
+{
+  "name": "Co-Postit (실시간 협업 포스트잇 캔버스)",
+  "description": "온라인에서 여러 유저가 하나의 캔버스를 실시간으로 공유하며 포스트잇을 붙이고 글과 드로잉을 작성하는 비주얼 협업 보드 플랫폼.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

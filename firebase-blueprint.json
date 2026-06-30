@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Board": {
+      "title": "Board",
+      "description": "A collaborative board containing sticky notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title"]
+    },
+    "StickyNote": {
+      "title": "StickyNote",
+      "description": "A sticky note on the canvas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "boardId": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "color": { "type": "string" },
+        "text": { "type": "string" },
+        "drawing": { "type": "string" },
+        "zIndex": { "type": "number" },
+        "authorName": { "type": "string" },
+        "updatedAt": { "type": "number" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["id", "boardId", "x", "y", "color", "text", "zIndex"]
+    }
+  },
+  "firestore": {
+    "/boards/{boardId}": {
+      "schema": "Board",
+      "description": "Board metadata"
+    },
+    "/boards/{boardId}/stickyNotes/{noteId}": {
+      "schema": "StickyNote",
+      "description": "Sticky notes inside the board"
+    }
+  }
+}
